@@ -2,10 +2,13 @@ services:
   ravendb:
     image: ravendb/ravendb:latest
     ports:
-      -"8080:8080"
-      -"38888:38888"
+      - "8080:8080"
+      - "38888:38888"
     volumes:
-      - ./ravendb-data:/var/lib/ravendb
+      - ravendbdata:/var/lib/ravendb
     environment:
       RAVEN_Setup_Node: None
-      RAVEN_Sec
+      RAVEN_Security_UnsecuredAccessAllowed: PrivateNetwork
+
+volumes:
+  ravendbdata:
